@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cronómetro 15 minutos</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff00aa, #ffff33, #0099ff);
+      background-size: 400% 400%;
+      animation: fondoAnimado 10s ease infinite;
+      color: #fff;
+      font-family: 'Trebuchet MS', sans-serif;
+      flex-direction: column;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #timer {
+      font-size: 6rem;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 15px #ff00aa, 0 0 25px #ffff33, 0 0 35px #0099ff;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    #timer:hover {
+      transform: scale(1.1);
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.4rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px;
+      color: #fff;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .start {
+      background: linear-gradient(45deg, #ff33cc, #0099ff);
+      box-shadow: 0 0 15px #ff33cc, 0 0 25px #0099ff;
+    }
+
+    .start:hover {
+      background: linear-gradient(45deg, #0099ff, #ff33cc);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff33cc, 0 0 35px #0099ff;
+    }
+
+    .reset {
+      background: linear-gradient(45deg, #ffcc00, #ff0099);
+      box-shadow: 0 0 15px #ffcc00, 0 0 25px #ff0099;
+    }
+
+    .reset:hover {
+      background: linear-gradient(45deg, #ff0099, #ffcc00);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff0099, 0 0 35px #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <div id="timer">15:00</div>
+  <div>
+    <button class="start" onclick="startTimer()">Iniciar</button>
+    <button class="reset" onclick="resetTimer()">Reiniciar</button>
+  </div>
+
+  <!-- 🔔 Sonido de alarma -->
+  <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+
+  <script>
+    let time = 15 * 60; // 15 minutos en segundos
+    let countdown;
+    let running = false;
+    const alarm = document.getElementById("alarmSound");
+
+    function updateDisplay() {
+      let minutes = Math.floor(time / 60);
+      let seconds = time % 60;
+      document.getElementById("timer").textContent =
+        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    }
+
+    function startTimer() {
+      if (running) return;
+      running = true;
+      countdown = setInterval(() => {
+        if (time > 0) {
+          time--;
+          updateDisplay();
+        } else {
+          clearInterval(countdown);
+          alarm.play();
+          alert("⏰ ¡Tiempo terminado!");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(countdown);
+      time = 15 * 60;
+      running = false;
+      updateDisplay();
+      alarm.pause();
+      alarm.currentTime = 0;
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
